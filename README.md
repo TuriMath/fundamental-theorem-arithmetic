@@ -1,8 +1,10 @@
-# <Theorem name>
+# Fundamental theorem of arithmetic
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+**Statement.** Every integer greater than 1 is a product of primes, uniquely up to order.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source.** Wikipedia, "Fundamental theorem of arithmetic"; Freek Wiedijk, *Formalizing 100 Theorems*, item 80.
+
+**Status.** verified, Tier 0. This one is calibration: Mathlib already has the result, and we re-proved it to test the pipeline.
 
 This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
 
@@ -10,16 +12,18 @@ This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://g
 
 | File | What it is |
 |---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
+| [`Theorems/FundamentalTheoremArithmetic/A.lean`](Theorems/FundamentalTheoremArithmetic/A.lean) | The statement, formalized independently by one agent |
+| [`Theorems/FundamentalTheoremArithmetic/B.lean`](Theorems/FundamentalTheoremArithmetic/B.lean) | The statement, formalized independently by a second agent, blind to the first |
+| [`Theorems/FundamentalTheoremArithmetic/Equiv.lean`](Theorems/FundamentalTheoremArithmetic/Equiv.lean) | Proof that A and B say the same thing |
+| [`Theorems/FundamentalTheoremArithmetic/Proof.lean`](Theorems/FundamentalTheoremArithmetic/Proof.lean) | The proof of the theorem |
+| [`data/tasks/FundamentalTheoremArithmetic.json`](data/tasks/FundamentalTheoremArithmetic.json) | Metadata: attempts, Mathlib lemmas used, notes |
 | [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
 
 ## How it was proved
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Did not use Nat.primeFactorsList / primeFactorsList_unique. Existence: strong induction via a prime divisor. Uniqueness: induction on one list with Euclid's lemma, then cancel.
+
+Mathlib lemmas used: `Nat.exists_prime_and_dvd`, `Nat.Prime.dvd_mul`, `Nat.prime_dvd_prime_iff_eq`, `Nat.Prime.two_le`, `Nat.Prime.pos`, `Nat.strong_induction_on`, `List.perm_cons_erase`, `List.Perm.prod_eq`, `List.Perm.cons`, `List.erase_subset`, `Nat.eq_of_mul_eq_mul_left`, `Nat.dvd_one`.
 
 ## Checking it yourself
 
